@@ -28,15 +28,11 @@ jobs:
           echo "d56f5187479451eabf01fb78af6dfcb131a6481e" >> $ANDROID_HOME/licenses/android-sdk-license
           echo "84831b9409646a918e30573bab4c9c91346d8abd" > $ANDROID_HOME/licenses/android-sdk-preview-license
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.5'
-
+     
       - name: Install Flet and dependencies
         run: |
           pip install --upgrade pip
-          pip install flet==0.84.2
+          pip install flet==0.84.0
           if [ -f requirements.txt ]; then grep -v "^flet" requirements.txt | xargs -r pip install; fi
 
       - name: Build Android APK
