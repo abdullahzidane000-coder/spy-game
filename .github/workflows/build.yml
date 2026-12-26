@@ -30,11 +30,12 @@ jobs:
 
       - name: Install Flet and dependencies
         run: |
-          pip install --upgrade pip flet
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install --upgrade pip
+          pip install flet==0.25.2
+          if [ -f requirements.txt ]; then grep -v "^flet" requirements.txt | xargs -r pip install; fi
 
       - name: Build APK
-        run: echo "y" | flet build apk --project "SpyGame" --product "SpyGame" --no-rich-output
+        run: echo "y" | flet build apk --project "SpyGame" --product "SpyGame"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
