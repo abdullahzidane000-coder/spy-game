@@ -36,7 +36,7 @@ jobs:
       - name: Install Flet and dependencies
         run: |
           pip install --upgrade pip
-          pip install flet==0.25.2
+          pip install flet==0.84.2
           if [ -f requirements.txt ]; then grep -v "^flet" requirements.txt | xargs -r pip install; fi
 
       - name: Build Android APK
