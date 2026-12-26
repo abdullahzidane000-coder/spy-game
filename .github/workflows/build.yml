@@ -46,7 +46,7 @@ jobs:
 
       - name: Build Android APK
         run: |
-          flet build apk --build-number 1
+          yes | flet build apk --build-number 1
 
       - name: Collect final APK
         shell: bash
