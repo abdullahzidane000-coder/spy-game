@@ -25,8 +25,8 @@ jobs:
 
       - name: Build Android APK
         run: |
-          flet build apk \
-            --project "من هو الجاسوس؟" \
+          yes | flet build apk \
+            --project "spy_game" \
             --org "com.abdallah.spy" \
             --product "من هو الجاسوس؟" \
             --build-number 1
