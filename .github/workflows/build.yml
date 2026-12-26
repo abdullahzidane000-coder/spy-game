@@ -28,18 +28,13 @@ jobs:
           echo "d56f5187479451eabf01fb78af6dfcb131a6481e" >> $ANDROID_HOME/licenses/android-sdk-license
           echo "84831b9409646a918e30573bab4c9c91346d8abd" > $ANDROID_HOME/licenses/android-sdk-preview-license
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-
       - name: Install Flet and dependencies
         run: |
           pip install --upgrade pip flet
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Build APK
-        run: flet build apk --project "SpyGame" --product "SpyGame" --no-rich-output
+        run: echo "y" | flet build apk --project "SpyGame" --product "SpyGame" --no-rich-output
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
