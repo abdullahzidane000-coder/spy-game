@@ -1,66 +1,54 @@
-name: Build Flet Android APK
+name: Build Spy Game APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-
-permissions:
-  contents: read
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-          cache: "pip"
+          python-version: '3.11'
 
-      - name: Setup Java 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "17"
+          distribution: 'temurin'
+          java-version: '17'
 
-
-      - name: Setup Flutter
+      - name: Set up Flutter 3.44.8
         uses: subosito/flutter-action@v2
         with:
-          channel: "stable"
-          cache: true
+          flutter-version: '3.44.8'
+          channel: 'stable'
 
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flet
-          if [ -f "requirements.txt" ]; then
-            pip install -r requirements.txt
-          fi
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Build Android APK
+      - name: Accept Licenses and Install SDK 34
         run: |
-          yes | flet build apk --build-number 1
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Collect final APK
-        shell: bash
+      - name: Install Flet
         run: |
-          set -e
-          mkdir -p release-apk
-          APK_FILE=$(find build/apk -type f -name "*.apk" | head -n 1)
-          echo "APK found: ${APK_FILE:-none}"
-          test -n "$APK_FILE"
-          cp "$APK_FILE" "release-apk/app-release.apk"
+          pip install --upgrade pip
+          pip install flet==0.86.5 flet-cli==0.86.5
+
+      - name: Build APK
+        run: |
+          yes | flet build apk --project spy_game --org com.abdullah.spy --product "من هو الجاسوس؟"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: android-apk-release
-          path: release-apk/app-release.apk
-          if-no-files-found: error
+          name: SpyGame-APK
+          path: build/app/outputs/flutter-apk/*.apk
